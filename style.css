@@ -1,0 +1,263 @@
+/* ==========================================================================
+   1. RESET & BASE LAYOUT (Mobile First)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f7f7fe;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 64px 24px;
+    color: #494c5f;
+    overflow-x: hidden;
+    position: relative;
+    
+    /* MOBILE BACKGROUND SETUP: Only show top wave off-screen right */
+    background-image: url('./images/bg-top.svg');
+    background-repeat: no-repeat;
+    background-position: top -40px right -180px;
+    background-size: 375px;
+}
+
+.pricing-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2; /* Ensures content stays layered cleanly above backgrounds */
+}
+
+h1 {
+    color: #6d708d;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+/* ==========================================================================
+   2. PIXEL-PERFECT TOGGLE UTILITY
+   ========================================================================== */
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 56px;
+    color: #b3b5c6;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.toggle label {
+    cursor: pointer;
+    width: 56px;
+    height: 32px;
+    background: linear-gradient(135deg, #a3a8f5 0%, #696fdd 100%);
+    border-radius: 50px;
+    position: relative;
+    transition: opacity 0.2s ease;
+}
+
+.toggle label:hover {
+    opacity: 0.75;
+}
+
+.toggle label::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    top: 4px;
+    left: 4px;
+    transition: transform 0.2s ease-in-out;
+}
+
+/* State Visibility Controllers */
+.price-annually {
+    display: none !important;
+}
+
+.price-monthly {
+    display: inline-block;
+}
+
+/* Functional Sibling Interactive State Logic */
+#toggle:checked + .toggle label::after {
+    transform: translateX(24px);
+}
+
+#toggle:checked ~ .cards .price-monthly {
+    display: none !important;
+}
+
+#toggle:checked ~ .cards .price-annually {
+    display: inline-block !important;
+}
+
+/* ==========================================================================
+   3. MOBILE CARD SYSTEM (Stacked Configuration)
+   ========================================================================== */
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    max-width: 327px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 36px 24px;
+    text-align: center;
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.03);
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #6d708d;
+    margin-bottom: 20px;
+}
+
+/* Clean, closely aligned typography layout */
+.price-monthly, 
+.price-annually {
+    font-size: 4.25rem;
+    font-weight: 700;
+    color: #32344a;
+    letter-spacing: -1.5px;
+    margin-bottom: 28px;
+    line-height: 1;
+}
+.card .currency{
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    vertical-align: middle;
+    margin-right: 4px;
+    
+}
+
+/* Inner borders structural spacing */
+.card p {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #6d708d;
+    padding: 16px 0;
+    border-top: 1px solid rgba(179, 181, 198, 0.25);
+}
+
+.card p:last-of-type {
+    border-bottom: 1px solid rgba(179, 181, 198, 0.25);
+    margin-bottom: 32px;
+}
+
+.card button {
+    width: 100%;
+    padding: 14px 0;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #a3a8f5 0%, #696fdd 100%);
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card button:hover {
+    background: transparent !important;
+    border-color: #696fdd;
+    color: #696fdd;
+}
+
+/* ==========================================================================
+   4. FEATURED PROFESSIONAL CARD SPECIFICS
+   ========================================================================== */
+.card.professional {
+    background-image: linear-gradient(135deg, hsl(236, 72%, 79%), hsl(237, 63%, 64%));
+}
+
+.card.professional h2,
+.card.professional .price-monthly,
+.card.professional .price-annually {
+    color: #ffffff;
+}
+
+.card.professional p {
+    color: #ffffff;
+    border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.card.professional p:last-of-type {
+    border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.card.professional button {
+    background: #ffffff;
+    color: #696fdd;
+}
+
+.card.professional button:hover {
+    background: transparent !important;
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   5. DESKTOP LAYOUT & FULL BACKGROUND IMPLEMENTATION
+   ========================================================================== */
+@media (min-width: 1150px) {
+    body {
+        justify-content: center;
+        padding: 0;
+        
+        /* DESKTOP BACKGROUNDS: Renders both vector graphics seamlessly */
+        background-image: url('./images/bg-top.svg'), url('./images/bg-bottom.svg');
+        background-position: top right, bottom left;
+        background-size: auto, auto;
+    }
+
+    .pricing-container {
+        padding: 64px 0;
+    }
+
+    .cards {
+        flex-direction: row;
+        max-width: 1050px;
+        align-items: center;
+        gap: 0;
+    }
+
+    /* Locks the side cards tight with the center block */
+    .card {
+        width: 350px;
+        max-width: 350px;
+        border-radius: 10px 0 0 10px;
+        padding: 56px 40px;
+    }
+
+    /* Flips the corner rounding safely for the rightmost panel */
+    .card:last-child {
+        border-radius: 0 10px 10px 0;
+    }
+
+    /* Elevates and expands the primary center showcase card */
+    .card.professional {
+        padding: 64px 40px;
+        border-radius: 10px;
+        position: relative;
+        z-index: 10;
+        box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.06);
+    }
+}
