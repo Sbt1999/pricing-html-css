@@ -199,6 +199,7 @@ h1 {
     background: transparent !important;
     border-color: #ffffff;
     color: #ffffff;
+    border: none;
 }
 
 @media (min-width: 1150px) {
@@ -238,7 +239,7 @@ h1 {
 
     
     .card.professional {
-        padding: 64px 40px;
+        padding: 80px 40px;
         border-radius: 10px;
         position: relative;
         z-index: 10;
